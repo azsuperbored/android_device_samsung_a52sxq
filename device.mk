@@ -8,14 +8,22 @@
 # Enable project quotas and casefolding for emulated storage without sdcardfs
 $(call inherit-product, $(SRC_TARGET_DIR)/product/emulated_storage.mk)
 
-# VNDK
-PRODUCT_TARGET_VNDK_VERSION := 30
+# Mandatory for sm7325 5.4.302 GKI recovery kernel
+PRODUCT_ENABLE_UFFD_GC := false
 
-# API
+# VNDK / Shipping API (Samsung A52s shipped on Android 11 / API 30)
+PRODUCT_TARGET_VNDK_VERSION := 30
 PRODUCT_SHIPPING_API_LEVEL := 30
 
 # Dynamic partitions
 PRODUCT_USE_DYNAMIC_PARTITIONS := true
+
+# F2FS tools (preserves extra_attr, project_quota, quota, encrypt, verity on /data)
+PRODUCT_PACKAGES += \
+    mkfs.f2fs \
+    fsck.f2fs \
+    sload_f2fs \
+    dump.f2fs
 
 # fastbootd
 PRODUCT_PACKAGES += \

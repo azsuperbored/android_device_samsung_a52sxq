@@ -145,3 +145,24 @@ TW_INCLUDE_NTFS_3G := true
 TW_INCLUDE_LPDUMP := true
 TW_INCLUDE_LPTOOLS := true
 TW_FRAMERATE := 120
+
+# Match Lineage Recovery ramdisk compression (lz4_legacy)
+BOARD_RAMDISK_USE_LZ4 := true
+
+# Minimal manifest / Soong compatibility (twrp-16.0 / fox_16.0)
+ALLOW_MISSING_DEPENDENCIES := true
+BUILD_BROKEN_DUP_RULES := true
+BUILD_BROKEN_ELF_PREBUILT_PRODUCT_COPY_FILES := true
+BUILD_BROKEN_PLUGIN_VALIDATION := soong-libaosprecovery_defaults soong-libguitwrp_defaults soong-libminuitwrp_defaults soong-vold_defaults
+
+# Split OS / vendor security patch levels (verified from live-props.txt!)
+# Prevents keystore2 / Keymaster 4.0 TA version mismatch on LineageOS 24.0
+PLATFORM_VERSION := 17
+PLATFORM_VERSION_LAST_STABLE := $(PLATFORM_VERSION)
+PLATFORM_SECURITY_PATCH := 2026-12-05
+VENDOR_SECURITY_PATCH := 2024-11-01
+BOOT_SECURITY_PATCH := 2026-12-05
+
+# Encryption (keep FBE + metadata decryption enabled)
+TW_INCLUDE_CRYPTO_FBE := true
+TW_INCLUDE_FBE_METADATA_DECRYPT := true

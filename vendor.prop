@@ -8,3 +8,6 @@ ro.hardware.gatekeeper=mdfpp
 
 # USB
 vendor.usb.use_ffs_mtp=1
+
+# Ensure recovery keeps USB/adb active and matches LineageOS 24.0 vendor SPL
+ro.vendor.build.security_patch=2024-11-01
