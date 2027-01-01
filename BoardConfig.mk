@@ -158,7 +158,7 @@ BUILD_BROKEN_PLUGIN_VALIDATION := soong-libaosprecovery_defaults soong-libguitwr
 # Split OS / vendor security patch levels (verified from live-props.txt!)
 # Prevents keystore2 / Keymaster 4.0 TA version mismatch on LineageOS 24.0
 PLATFORM_VERSION := 17
-PLATFORM_VERSION_LAST_STABLE := $(PLATFORM_VERSION)
+PLATFORM_VERSION_LAST_STABLE := 16
 PLATFORM_SECURITY_PATCH := 2026-12-05
 VENDOR_SECURITY_PATCH := 2024-11-01
 BOOT_SECURITY_PATCH := 2026-12-05
