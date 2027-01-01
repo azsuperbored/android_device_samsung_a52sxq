@@ -40,3 +40,6 @@ DEVICE_PATH := device/$(PRODUCT_BRAND)/$(PRODUCT_DEVICE)
 
 # Inherit from hardware-specific part of the product configuration
 $(call inherit-product, device/$(PRODUCT_BRAND)/$(PRODUCT_DEVICE)/device.mk)
+
+# Mandatory for 5.4.302 recovery kernel (overrides any inherited default)
+PRODUCT_ENABLE_UFFD_GC := false
