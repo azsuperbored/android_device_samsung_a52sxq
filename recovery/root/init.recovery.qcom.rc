@@ -1,8 +1,5 @@
 import /init.recovery.qcom_decrypt.rc
 
-on early-init
-    start linkblobs
-
 on init
     setprop prepdecrypt.setpatch true
 
@@ -17,10 +14,3 @@ on fs
 on property:twrp.modules.loaded=true
     # Bind STMicro FTS5CU56A touchscreen (25-0049 stays unbound until explicit bind on 5.4.302)
     write /sys/bus/i2c/drivers/stm_ts/bind 25-0049
-
-service linkblobs /system/bin/linkblobs.sh
-    user root
-    group root
-    disabled
-    oneshot
-    seclabel u:r:recovery:s0

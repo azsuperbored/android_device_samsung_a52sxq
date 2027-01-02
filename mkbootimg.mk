@@ -14,13 +14,15 @@ $(INSTALLED_BOOTIMAGE_TARGET): $(MKBOOTIMG) $(INTERNAL_BOOTIMAGE_FILES) $(BOOTIM
 
 $(INSTALLED_RECOVERYIMAGE_TARGET): $(MKBOOTIMG) $(MKBOOTFS) $(recovery_ramdisk) $(recovery_kernel) $(RECOVERYIMAGE_EXTRA_DEPS) $(AVBTOOL)
 	@echo "----- Making recovery image ------"
-	# Drop 5.0M CJK font (symlink to RobotoCondensed to avoid ENOENT in GUI2) & 2.1M fastbootd
+	# Replace 5.0M CJK font with symlink to avoid ENOENT in GUI2 & drop 2.1M fastbootd
 	$(hide) if [ -f "$(TARGET_RECOVERY_ROOT_OUT)/res/fonts/wqy-microhei.ttf" ]; then \
 	  ln -sf RobotoCondensed-Regular.ttf "$(TARGET_RECOVERY_ROOT_OUT)/res/fonts/wqy-microhei.ttf"; \
 	fi
 	$(hide) rm -f "$(TARGET_RECOVERY_ROOT_OUT)/system/bin/fastbootd" \
 	              "$(TARGET_RECOVERY_ROOT_OUT)/system/etc/init/fastbootd.rc"
-	$(hide) ln -sf sgk-14 "$(TARGET_RECOVERY_ROOT_OUT)/vendor/lib64/hw/gatekeeper.mdfpp.so"
+	# Ensure gatekeeper@1.0-impl.so is visible under both vendor/lib64/hw and vendor/lib64
+	$(hide) ln -sf hw/android.hardware.gatekeeper@1.0-impl.so \
+	               "$(TARGET_RECOVERY_ROOT_OUT)/vendor/lib64/android.hardware.gatekeeper@1.0-impl.so"
 	$(hide) $(MKBOOTFS) -d $(TARGET_OUT) $(TARGET_RECOVERY_ROOT_OUT) | gzip -9n > $(recovery_ramdisk)
 	$(hide) ls -lh $(recovery_kernel) $(recovery_ramdisk) $(DEVICE_PATH)/prebuilt/dtb $(DEVICE_PATH)/prebuilt/dtbo.img
 	$(hide) $(MKBOOTIMG) $(INTERNAL_RECOVERYIMAGE_ARGS) $(INTERNAL_MKBOOTIMG_VERSION_ARGS) $(BOARD_MKBOOTIMG_ARGS) --output $@
