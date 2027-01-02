@@ -22,13 +22,7 @@ PRODUCT_USE_DYNAMIC_PARTITIONS := true
 PRODUCT_PACKAGES += \
     mkfs.f2fs \
     fsck.f2fs \
-    sload_f2fs \
     dump.f2fs
-
-# fastbootd
-PRODUCT_PACKAGES += \
-    android.hardware.fastboot@1.0-impl-mock \
-    fastbootd
 
 # qcom decryption
 PRODUCT_PACKAGES += \
