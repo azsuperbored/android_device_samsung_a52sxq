@@ -5,12 +5,22 @@
 # SPDX-License-Identifier: Apache-2.0
 #
 
-$(INSTALLED_RECOVERYIMAGE_TARGET): $(MKBOOTIMG) $(recovery_ramdisk) $(recovery_kernel) $(RECOVERYIMAGE_EXTRA_DEPS) $(AVBTOOL)
+$(INSTALLED_BOOTIMAGE_TARGET): $(MKBOOTIMG) $(INTERNAL_BOOTIMAGE_FILES) $(BOOTIMAGE_EXTRA_DEPS)
+	$(call pretty,"Target boot image: $@")
+	$(hide) $(MKBOOTIMG) --kernel $(call bootimage-to-kernel,$(1)) $(INTERNAL_BOOTIMAGE_ARGS) $(INTERNAL_MKBOOTIMG_VERSION_ARGS) $(BOARD_MKBOOTIMG_ARGS) --output $@
+	$(hide) echo -n "SEANDROIDENFORCE" >> $@
+	$(hide) $(call assert-max-image-size,$@,$(BOARD_BOOTIMAGE_PARTITION_SIZE),raw)
+	@echo "Made boot image: $@"
+
+$(INSTALLED_RECOVERYIMAGE_TARGET): $(MKBOOTIMG) $(MKBOOTFS) $(recovery_ramdisk) $(recovery_kernel) $(RECOVERYIMAGE_EXTRA_DEPS) $(AVBTOOL)
 	@echo "----- Making recovery image ------"
-	$(hide) if [ "$$(od -An -tx1 -N2 $(recovery_ramdisk) | tr -d ' \n')" = "1f8b" ]; then \
-	  gzip -dc $(recovery_ramdisk) | gzip -9n > $(recovery_ramdisk).gz9 && \
-	  mv $(recovery_ramdisk).gz9 $(recovery_ramdisk); \
+	# Drop 5.0M CJK font (symlink to RobotoCondensed to avoid ENOENT in GUI2) & 2.1M fastbootd
+	$(hide) if [ -f "$(TARGET_RECOVERY_ROOT_OUT)/res/fonts/wqy-microhei.ttf" ]; then \
+	  ln -sf RobotoCondensed-Regular.ttf "$(TARGET_RECOVERY_ROOT_OUT)/res/fonts/wqy-microhei.ttf"; \
 	fi
+	$(hide) rm -f "$(TARGET_RECOVERY_ROOT_OUT)/system/bin/fastbootd" \
+	              "$(TARGET_RECOVERY_ROOT_OUT)/system/etc/init/fastbootd.rc"
+	$(hide) $(MKBOOTFS) -d $(TARGET_OUT) $(TARGET_RECOVERY_ROOT_OUT) | gzip -9n > $(recovery_ramdisk)
 	$(hide) ls -lh $(recovery_kernel) $(recovery_ramdisk) $(DEVICE_PATH)/prebuilt/dtb $(DEVICE_PATH)/prebuilt/dtbo.img
 	$(hide) $(MKBOOTIMG) $(INTERNAL_RECOVERYIMAGE_ARGS) $(INTERNAL_MKBOOTIMG_VERSION_ARGS) $(BOARD_MKBOOTIMG_ARGS) --output $@
 	$(hide) echo -n "SEANDROIDENFORCE" >> $@
