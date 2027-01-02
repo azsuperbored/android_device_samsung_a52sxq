@@ -20,6 +20,7 @@ $(INSTALLED_RECOVERYIMAGE_TARGET): $(MKBOOTIMG) $(MKBOOTFS) $(recovery_ramdisk) 
 	fi
 	$(hide) rm -f "$(TARGET_RECOVERY_ROOT_OUT)/system/bin/fastbootd" \
 	              "$(TARGET_RECOVERY_ROOT_OUT)/system/etc/init/fastbootd.rc"
+	$(hide) ln -sf sgk-14 "$(TARGET_RECOVERY_ROOT_OUT)/vendor/lib64/hw/gatekeeper.mdfpp.so"
 	$(hide) $(MKBOOTFS) -d $(TARGET_OUT) $(TARGET_RECOVERY_ROOT_OUT) | gzip -9n > $(recovery_ramdisk)
 	$(hide) ls -lh $(recovery_kernel) $(recovery_ramdisk) $(DEVICE_PATH)/prebuilt/dtb $(DEVICE_PATH)/prebuilt/dtbo.img
 	$(hide) $(MKBOOTIMG) $(INTERNAL_RECOVERYIMAGE_ARGS) $(INTERNAL_MKBOOTIMG_VERSION_ARGS) $(BOARD_MKBOOTIMG_ARGS) --output $@
